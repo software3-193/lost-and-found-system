@@ -15,6 +15,10 @@
         <input type="password" id="password" name="password" dir="ltr" required>
         @error('password')<p class="err">{{ $message }}</p>@enderror
 
+        <label for="phone">رقم الهاتف (اختياري)</label>
+        <input type="tel" id="phone" name="phone" dir="ltr" value="{{ old('phone') }}" placeholder="05xxxxxxxx">
+        @error('phone')<p class="err">{{ $message }}</p>@enderror
+
         <label class="check"><input type="checkbox" name="remember" value="1"> تذكرني</label>
 
         <button type="submit" class="btn">دخول</button>
