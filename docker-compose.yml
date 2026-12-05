@@ -1,0 +1,34 @@
+services:
+  backend:
+    build: ./backend
+    container_name: lostfound-backend
+    ports:
+      - "8000:8000"
+    environment:
+      APP_NAME: "Lost and Found API"
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_LOCALE: ar
+      LOG_CHANNEL: stderr
+      DB_CONNECTION: sqlite
+      DB_DATABASE: /data/database.sqlite
+      SESSION_DRIVER: file
+      CACHE_STORE: file
+      QUEUE_CONNECTION: sync
+    volumes:
+      - lf_data:/data
+      - lf_uploads:/var/www/html/storage/app/public
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: lostfound-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  lf_data:
+  lf_uploads:
